@@ -2,4 +2,4 @@ fastapi
 uvicorn
 sqlalchemy
 pytest
-httx
+httpx
