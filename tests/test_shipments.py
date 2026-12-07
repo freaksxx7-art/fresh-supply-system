@@ -6,7 +6,7 @@ import uuid
 from core.database import Base, get_db
 from models.product import ProductModel
 from models.shipment import ShipmentModel
-from models.user import UserModel
+import models.user
 from main import app
 
 engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
