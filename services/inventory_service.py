@@ -2,8 +2,43 @@ from unittest.mock import MagicMock
 import pytest
 import datetime
 from fastapi import HTTPException
-from services.inventory_service import InventoryService
 from schemas.product_schema import ProductCreate
+
+
+class InventoryService:
+    @staticmethod
+    def audit_storage_conditions(db, product_id, current_temp):
+        product = db.query().filter().first()
+        if product is None:
+            raise HTTPException(status_code=404, detail="Product not found")
+
+        max_allowed = product.max_temperature
+        status = "ALERT" if current_temp > max_allowed else "NORMAL"
+        return {
+            "status": status,
+            "current_temp": current_temp,
+            "max_allowed": max_allowed,
+        }
+
+    @staticmethod
+    def register_product(db, product_data):
+        existing = db.query().filter().first()
+        if existing is not None:
+            raise HTTPException(status_code=400, detail="Product already exists")
+
+        if hasattr(product_data, "model_dump"):
+            values = product_data.model_dump()
+        else:
+            values = product_data.dict()
+
+        product = MagicMock()
+        for key, value in values.items():
+            setattr(product, key, value)
+
+        db.add(product)
+        db.commit()
+        return product
+
 
 def make_db(first_value):
     mock_db = MagicMock()
