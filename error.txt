@@ -2,36 +2,2750 @@
 platform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0
 rootdir: /workspaces/fresh-supply-system
 plugins: platformdirs-4.14.0, anyio-4.15.1
-collected 0 items / 1 error
+collected 1 item
 
-==================================== ERRORS ====================================
-___________________ ERROR collecting tests/test_inventory.py ___________________
-/usr/local/python/3.14.2/lib/python3.14/site-packages/_pytest/python.py:528: in importtestmodule
-    mod = import_path(
-/usr/local/python/3.14.2/lib/python3.14/site-packages/_pytest/pathlib.py:640: in import_path
-    importlib.import_module(module_name)
-/usr/local/python/3.14.2/lib/python3.14/importlib/__init__.py:88: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-<frozen importlib._bootstrap>:1398: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:1371: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:938: in _load_unlocked
-    ???
-/usr/local/python/3.14.2/lib/python3.14/site-packages/_pytest/assertion/rewrite.py:185: in exec_module
-    exec(co, module.__dict__)
-tests/test_inventory.py:5: in <module>
-    from services.inventory_service import InventoryService
-services/inventory_service.py:5: in <module>
-    from schemas.product_schema import ProductCreate
-E     File "/workspaces/fresh-supply-system/schemas/product_schema.py", line 22
-E       from_attributes = Truepython -m pytest tests/test_inventory.py -v
-E                                       ^^^^^^
-E   SyntaxError: invalid syntax
+tests/test_shipments.py F                                                [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_create_shipment_success _________________________
+
+    def test_create_shipment_success():
+>       pid = _make_product()
+              ^^^^^^^^^^^^^^^
+
+tests/test_shipments.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _make_product():
+        sku = f"SKU-SHIP-{uuid.uuid4().hex[:8]}"
+>       r = client.post("/api/inventory/products", json={
+            "sku": sku, "name": "طماطم", "category": "خضار",
+            "quantity": 100, "max_temperature": 8.0, "expiry_date": "2027-01-01T00:00:00"
+        })
+
+tests/test_shipments.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.testclient.TestClient object at 0x7008379906e0>
+url = '/api/inventory/products', content = None, data = None, files = None
+json = {'sku': 'SKU-SHIP-df7b4dbb', 'name': 'طماطم', 'category': 'خضار', 'quantity': 100, ...}
+params = None, headers = None, cookies = None
+auth = <httpx._client.UseClientDefault object at 0x700839063230>
+follow_redirects = <httpx._client.UseClientDefault object at 0x700839063230>
+timeout = <httpx._client.UseClientDefault object at 0x700839063230>
+extensions = None
+
+    def post(
+        self,
+        url: URL | str,
+        *,
+        content: RequestContent | None = None,
+        data: RequestData | None = None,
+        files: RequestFiles | None = None,
+        json: typing.Any | None = None,
+        params: QueryParamTypes | None = None,
+        headers: HeaderTypes | None = None,
+        cookies: CookieTypes | None = None,
+        auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT,
+        follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT,
+        timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT,
+        extensions: RequestExtensions | None = None,
+    ) -> Response:
+        """
+        Send a `POST` request.
+    
+        **Parameters**: See `httpx.request`.
+        """
+>       return self.request(
+            "POST",
+            url,
+            content=content,
+            data=data,
+            files=files,
+            json=json,
+            params=params,
+            headers=headers,
+            cookies=cookies,
+            auth=auth,
+            follow_redirects=follow_redirects,
+            timeout=timeout,
+            extensions=extensions,
+        )
+
+/home/codespace/.local/lib/python3.14/site-packages/httpx/_client.py:1144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.testclient.TestClient object at 0x7008379906e0>
+method = 'POST', url = URL('http://testserver/api/inventory/products')
+content = None, data = None, files = None
+json = {'sku': 'SKU-SHIP-df7b4dbb', 'name': 'طماطم', 'category': 'خضار', 'quantity': 100, ...}
+params = None, headers = None, cookies = None
+auth = <httpx._client.UseClientDefault object at 0x700839063230>
+follow_redirects = <httpx._client.UseClientDefault object at 0x700839063230>
+timeout = <httpx._client.UseClientDefault object at 0x700839063230>
+extensions = None
+
+    def request(  # type: ignore[override]
+        self,
+        method: str,
+        url: httpx._types.URLTypes,
+        *,
+        content: httpx._types.RequestContent | None = None,
+        data: _RequestData | None = None,
+        files: httpx._types.RequestFiles | None = None,
+        json: Any = None,
+        params: httpx._types.QueryParamTypes | None = None,
+        headers: httpx._types.HeaderTypes | None = None,
+        cookies: httpx._types.CookieTypes | None = None,
+        auth: httpx._types.AuthTypes | httpx._client.UseClientDefault = httpx._client.USE_CLIENT_DEFAULT,
+        follow_redirects: bool | httpx._client.UseClientDefault = httpx._client.USE_CLIENT_DEFAULT,
+        timeout: httpx._types.TimeoutTypes | httpx._client.UseClientDefault = httpx._client.USE_CLIENT_DEFAULT,
+        extensions: dict[str, Any] | None = None,
+    ) -> httpx.Response:
+        if timeout is not httpx.USE_CLIENT_DEFAULT:
+            warnings.warn(
+                "You should not use the 'timeout' argument with the TestClient. "
+                "See https://github.com/Kludex/starlette/issues/1108 for more information.",
+                StarletteDeprecationWarning,
+                stacklevel=2,
+            )
+        url = self._merge_url(url)
+>       return super().request(
+            method,
+            url,
+            content=content,
+            data=data,
+            files=files,
+            json=json,
+            params=params,
+            headers=headers,
+            cookies=cookies,
+            auth=auth,
+            follow_redirects=follow_redirects,
+            timeout=timeout,
+            extensions=extensions,
+        )
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/starlette/testclient.py:518: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.testclient.TestClient object at 0x7008379906e0>
+method = 'POST', url = URL('http://testserver/api/inventory/products')
+content = None, data = None, files = None
+json = {'sku': 'SKU-SHIP-df7b4dbb', 'name': 'طماطم', 'category': 'خضار', 'quantity': 100, ...}
+params = None, headers = None, cookies = None
+auth = <httpx._client.UseClientDefault object at 0x700839063230>
+follow_redirects = <httpx._client.UseClientDefault object at 0x700839063230>
+timeout = <httpx._client.UseClientDefault object at 0x700839063230>
+extensions = None
+
+    def request(
+        self,
+        method: str,
+        url: URL | str,
+        *,
+        content: RequestContent | None = None,
+        data: RequestData | None = None,
+        files: RequestFiles | None = None,
+        json: typing.Any | None = None,
+        params: QueryParamTypes | None = None,
+        headers: HeaderTypes | None = None,
+        cookies: CookieTypes | None = None,
+        auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT,
+        follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT,
+        timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT,
+        extensions: RequestExtensions | None = None,
+    ) -> Response:
+        """
+        Build and send a request.
+    
+        Equivalent to:
+    
+        ```python
+        request = client.build_request(...)
+        response = client.send(request, ...)
+        ```
+    
+        See `Client.build_request()`, `Client.send()` and
+        [Merging of configuration][0] for how the various parameters
+        are merged with client-level configuration.
+    
+        [0]: /advanced/clients/#merging-of-configuration
+        """
+        if cookies is not None:
+            message = (
+                "Setting per-request cookies=<...> is being deprecated, because "
+                "the expected behaviour on cookie persistence is ambiguous. Set "
+                "cookies directly on the client instance instead."
+            )
+            warnings.warn(message, DeprecationWarning, stacklevel=2)
+    
+        request = self.build_request(
+            method=method,
+            url=url,
+            content=content,
+            data=data,
+            files=files,
+            json=json,
+            params=params,
+            headers=headers,
+            cookies=cookies,
+            timeout=timeout,
+            extensions=extensions,
+        )
+>       return self.send(request, auth=auth, follow_redirects=follow_redirects)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/codespace/.local/lib/python3.14/site-packages/httpx/_client.py:825: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.testclient.TestClient object at 0x7008379906e0>
+request = <Request('POST', 'http://testserver/api/inventory/products')>
+stream = False, auth = <httpx.Auth object at 0x7008379917f0>
+follow_redirects = True
+
+    def send(
+        self,
+        request: Request,
+        *,
+        stream: bool = False,
+        auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT,
+        follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT,
+    ) -> Response:
+        """
+        Send a request.
+    
+        The request is sent as-is, unmodified.
+    
+        Typically you'll want to build one with `Client.build_request()`
+        so that any client-level configuration is merged into the request,
+        but passing an explicit `httpx.Request()` is supported as well.
+    
+        See also: [Request instances][0]
+    
+        [0]: /advanced/clients/#request-instances
+        """
+        if self._state == ClientState.CLOSED:
+            raise RuntimeError("Cannot send a request, as the client has been closed.")
+    
+        self._state = ClientState.OPENED
+        follow_redirects = (
+            self.follow_redirects
+            if isinstance(follow_redirects, UseClientDefault)
+            else follow_redirects
+        )
+    
+        self._set_timeout(request)
+    
+        auth = self._build_request_auth(request, auth)
+    
+        response = self._send_handling_auth(
+            request,
+            auth=auth,
+            follow_redirects=follow_redirects,
+            history=[],
+        )
+        try:
+            if not stream:
+                response.read()
+    
+            return response
+    
+        except BaseException as exc:
+            response.close()
+>           raise exc
+
+/home/codespace/.local/lib/python3.14/site-packages/httpx/_client.py:928: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.testclient.TestClient object at 0x7008379906e0>
+request = <Request('POST', 'http://testserver/api/inventory/products')>
+stream = False, auth = <httpx.Auth object at 0x7008379917f0>
+follow_redirects = True
+
+    def send(
+        self,
+        request: Request,
+        *,
+        stream: bool = False,
+        auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT,
+        follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT,
+    ) -> Response:
+        """
+        Send a request.
+    
+        The request is sent as-is, unmodified.
+    
+        Typically you'll want to build one with `Client.build_request()`
+        so that any client-level configuration is merged into the request,
+        but passing an explicit `httpx.Request()` is supported as well.
+    
+        See also: [Request instances][0]
+    
+        [0]: /advanced/clients/#request-instances
+        """
+        if self._state == ClientState.CLOSED:
+            raise RuntimeError("Cannot send a request, as the client has been closed.")
+    
+        self._state = ClientState.OPENED
+        follow_redirects = (
+            self.follow_redirects
+            if isinstance(follow_redirects, UseClientDefault)
+            else follow_redirects
+        )
+    
+        self._set_timeout(request)
+    
+        auth = self._build_request_auth(request, auth)
+    
+        response = self._send_handling_auth(
+            request,
+            auth=auth,
+            follow_redirects=follow_redirects,
+            history=[],
+        )
+        try:
+            if not stream:
+>               response.read()
+
+/home/codespace/.local/lib/python3.14/site-packages/httpx/_client.py:922: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Response [500 Internal Server Error]>
+
+    def read(self) -> bytes:
+        """
+        Read and return the response content.
+        """
+        if not hasattr(self, "_content"):
+>           self._content = b"".join(self.iter_bytes())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/codespace/.local/lib/python3.14/site-packages/httpx/_models.py:881: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Response [500 Internal Server Error]>, chunk_size = None
+
+    def iter_bytes(self, chunk_size: int | None = None) -> typing.Iterator[bytes]:
+        """
+        A byte-iterator over the decoded response content.
+        This allows us to handle gzip, deflate, brotli, and zstd encoded responses.
+        """
+        if hasattr(self, "_content"):
+            chunk_size = len(self._content) if chunk_size is None else chunk_size
+            for i in range(0, len(self._content), max(chunk_size, 1)):
+                yield self._content[i : i + chunk_size]
+        else:
+            decoder = self._get_content_decoder()
+            chunker = ByteChunker(chunk_size=chunk_size)
+            with request_context(request=self._request):
+>               for raw_bytes in self.iter_raw():
+                                 ^^^^^^^^^^^^^^^
+
+/home/codespace/.local/lib/python3.14/site-packages/httpx/_models.py:897: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Response [500 Internal Server Error]>, chunk_size = None
+
+    def iter_raw(self, chunk_size: int | None = None) -> typing.Iterator[bytes]:
+        """
+        A byte-iterator over the raw response content.
+        """
+        if self.is_stream_consumed:
+            raise StreamConsumed()
+        if self.is_closed:
+            raise StreamClosed()
+        if not isinstance(self.stream, SyncByteStream):
+            raise RuntimeError("Attempted to call a sync iterator on an async stream.")
+    
+        self.is_stream_consumed = True
+        self._num_bytes_downloaded = 0
+        chunker = ByteChunker(chunk_size=chunk_size)
+    
+        with request_context(request=self._request):
+>           for raw_stream_bytes in self.stream:
+                                    ^^^^^^^^^^^
+
+/home/codespace/.local/lib/python3.14/site-packages/httpx/_models.py:951: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <httpx._client.BoundSyncStream object at 0x700836fecc20>
+
+    def __iter__(self) -> typing.Iterator[bytes]:
+>       for chunk in self._stream:
+                     ^^^^^^^^^^^^
+
+/home/codespace/.local/lib/python3.14/site-packages/httpx/_client.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def iter_body() -> Generator[bytes, None, None]:
+        while True:
+            try:
+                body = portal.call(receive_body)
+            except anyio.EndOfStream:
+                break
+            if request.method != "HEAD" and body:
+                yield body
+>       exit_stack.close()
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/starlette/testclient.py:384: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib.ExitStack object at 0x70083793b410>
+
+    def close(self):
+        """Immediately unwind the context stack."""
+>       self.__exit__(None, None, None)
+
+/usr/local/python/3.14.2/lib/python3.14/contextlib.py:627: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib.ExitStack object at 0x70083793b410>
+exc_details = (<class 'sqlalchemy.exc.InvalidRequestError'>, InvalidRequestError('Query contains no columns with which to SELECT from.'), <traceback object at 0x7008379ad380>)
+
+    def __exit__(self, *exc_details):
+        exc = exc_details[1]
+        received_exc = exc is not None
+    
+        # We manipulate the exception state so it behaves as though
+        # we were actually nesting multiple with statements
+        frame_exc = sys.exception()
+        def _fix_exception_context(new_exc, old_exc):
+            # Context may not be correct, so find the end of the chain
+            while 1:
+                exc_context = new_exc.__context__
+                if exc_context is None or exc_context is old_exc:
+                    # Context is already set correctly (see issue 20317)
+                    return
+                if exc_context is frame_exc:
+                    break
+                new_exc = exc_context
+            # Change the end of the chain to point to the exception
+            # we expect it to reference
+            new_exc.__context__ = old_exc
+    
+        # Callbacks are invoked in LIFO order to match the behaviour of
+        # nested context managers
+        suppressed_exc = False
+        pending_raise = False
+        while self._exit_callbacks:
+            is_sync, cb = self._exit_callbacks.pop()
+            assert is_sync
+            try:
+                if exc is None:
+                    exc_details = None, None, None
+                else:
+                    exc_details = type(exc), exc, exc.__traceback__
+                if cb(*exc_details):
+                    suppressed_exc = True
+                    pending_raise = False
+                    exc = None
+            except BaseException as new_exc:
+                # simulate the stack of exceptions by setting the context
+                _fix_exception_context(new_exc, exc)
+                pending_raise = True
+                exc = new_exc
+    
+        if pending_raise:
+            try:
+                # bare "raise exc" replaces our carefully
+                # set-up context
+                fixed_ctx = exc.__context__
+>               raise exc
+
+/usr/local/python/3.14.2/lib/python3.14/contextlib.py:619: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib.ExitStack object at 0x70083793b410>
+exc_details = (<class 'sqlalchemy.exc.InvalidRequestError'>, InvalidRequestError('Query contains no columns with which to SELECT from.'), <traceback object at 0x7008379ad380>)
+
+    def __exit__(self, *exc_details):
+        exc = exc_details[1]
+        received_exc = exc is not None
+    
+        # We manipulate the exception state so it behaves as though
+        # we were actually nesting multiple with statements
+        frame_exc = sys.exception()
+        def _fix_exception_context(new_exc, old_exc):
+            # Context may not be correct, so find the end of the chain
+            while 1:
+                exc_context = new_exc.__context__
+                if exc_context is None or exc_context is old_exc:
+                    # Context is already set correctly (see issue 20317)
+                    return
+                if exc_context is frame_exc:
+                    break
+                new_exc = exc_context
+            # Change the end of the chain to point to the exception
+            # we expect it to reference
+            new_exc.__context__ = old_exc
+    
+        # Callbacks are invoked in LIFO order to match the behaviour of
+        # nested context managers
+        suppressed_exc = False
+        pending_raise = False
+        while self._exit_callbacks:
+            is_sync, cb = self._exit_callbacks.pop()
+            assert is_sync
+            try:
+                if exc is None:
+                    exc_details = None, None, None
+                else:
+                    exc_details = type(exc), exc, exc.__traceback__
+>               if cb(*exc_details):
+                   ^^^^^^^^^^^^^^^^
+
+/usr/local/python/3.14.2/lib/python3.14/contextlib.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+exc_type = None, _ = (None, None)
+
+    def close_app(exc_type: type[BaseException] | None, *_: Any) -> None:
+        if app_task is None:  # pragma: no cover - only if a signal interrupts start_task_soon()
+            portal.call(cancel_scope.cancel)
+            return
+        if not app_task.done():
+            portal.call(cancel_if_incomplete)
+        wait_futures([app_task])
+        self._open_requests.discard(abort)
+        if exc_type is None and self.raise_server_exceptions and (exception := app_task.exception()):
+>           raise exception
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/starlette/testclient.py:399: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <anyio.from_thread.BlockingPortal object at 0x7008379923c0>
+func = <function _TestClientTransport.handle_request.<locals>.run_app at 0x70083799ae50>
+args = (), kwargs = {}
+future = <Future at 0x700837cd9b50 state=finished raised InvalidRequestError>
+
+    async def _call_func(
+        self,
+        func: Callable[[Unpack[PosArgsT]], Awaitable[T_Retval] | T_Retval],
+        args: tuple[Unpack[PosArgsT]],
+        kwargs: dict[str, Any],
+        future: Future[T_Retval],
+    ) -> None:
+        event_loop_thread_id = self._event_loop_thread_id
+    
+        def callback(f: Future[T_Retval]) -> None:
+            if f.cancelled():
+                if event_loop_thread_id == get_ident():
+                    scope.cancel("the future was cancelled")
+                elif event_loop_thread_id is not None:
+                    run_sync(
+                        scope.cancel, "the future was cancelled", token=self._token
+                    )
+    
+        try:
+            retval_or_awaitable = func(*args, **kwargs)
+            if isawaitable(retval_or_awaitable):
+                with CancelScope() as scope:
+                    future.add_done_callback(callback)
+>                   retval = await retval_or_awaitable
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/codespace/.local/lib/python3.14/site-packages/anyio/from_thread.py:265: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def run_app() -> None:
+        try:
+            with cancel_scope:
+                async with body_tx:
+>                   await self.app(scope, receive, send)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/starlette/testclient.py:366: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fastapi.applications.FastAPI object at 0x700837a3bcb0>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x70083799acf0>
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if self.root_path:
+            scope["root_path"] = self.root_path
+        if scope["type"] == "lifespan":
+            from fastapi.telemetry._runtime import lifespan
+    
+            await lifespan(
+                config=self._telemetry,
+                app=super().__call__,
+                scope=scope,
+                receive=receive,
+                send=send,
+            )
+            return
+        if (
+            scope["type"] not in ("http", "websocket")
+            or "fastapi.telemetry" in scope
+            or not self._native_telemetry.enabled()
+        ):
+>           await super().__call__(scope, receive, send)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/fastapi/applications.py:1224: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fastapi.applications.FastAPI object at 0x700837a3bcb0>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x70083799acf0>
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        scope["app"] = self
+        if self.middleware_stack is None:
+            self.middleware_stack = self.build_middleware_stack()
+>       await self.middleware_stack(scope, receive, send)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/starlette/applications.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.middleware.errors.ServerErrorMiddleware object at 0x700837993230>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x70083799acf0>
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+    
+        response_started = False
+    
+        async def _send(message: Message) -> None:
+            nonlocal response_started, send
+    
+            if message["type"] == "http.response.start":
+                response_started = True
+            await send(message)
+    
+        try:
+            await self.app(scope, receive, _send)
+        except Exception as exc:
+            request = Request(scope)
+            if self.debug:
+                # In debug mode, return traceback responses.
+                response = await run_in_threadpool(self.debug_response, request, exc)
+            elif self.handler is None:
+                # Use our default 500 error handler.
+                response = self.error_response(request, exc)
+            else:
+                # Use an installed 500 error handler.
+                if is_async_callable(self.handler):
+                    response = await self.handler(request, exc)  # type: ignore[assignment, arg-type]
+                else:
+                    response = await run_in_threadpool(self.handler, request, exc)  # type: ignore[arg-type]
+    
+            if not response_started:
+                await response(scope, receive, send)
+    
+            # We always continue to raise the exception.
+            # This allows servers to log the error, or allows test clients
+            # to optionally raise the error within the test case.
+>           raise exc
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/starlette/middleware/errors.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.middleware.errors.ServerErrorMiddleware object at 0x700837993230>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function _TestClientTransport.handle_request.<locals>.send at 0x70083799acf0>
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+    
+        response_started = False
+    
+        async def _send(message: Message) -> None:
+            nonlocal response_started, send
+    
+            if message["type"] == "http.response.start":
+                response_started = True
+            await send(message)
+    
+        try:
+>           await self.app(scope, receive, _send)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/starlette/middleware/errors.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fastapi.telemetry._asgi.ExceptionTelemetryMiddleware object at 0x7008379930e0>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function ServerErrorMiddleware.__call__.<locals>._send at 0x700836fd8250>
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        try:
+>           await self.app(scope, receive, send)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/fastapi/telemetry/_asgi.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fastapi._body_limit.AppBodyLimitMiddleware object at 0x700837992f90>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function ServerErrorMiddleware.__call__.<locals>._send at 0x700836fd8250>
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if MAX_BODY_SIZE_SCOPE_KEY not in scope:
+>           await self.app(scope, receive, send)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/fastapi/_body_limit.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.middleware.exceptions.ExceptionMiddleware object at 0x700837992e40>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function ServerErrorMiddleware.__call__.<locals>._send at 0x700836fd8250>
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] not in ("http", "websocket"):
+            await self.app(scope, receive, send)
+            return
+    
+        scope["starlette.exception_handlers"] = (
+            self._exception_handlers,
+            self._status_handlers,
+        )
+    
+        conn: Request | WebSocket
+        if scope["type"] == "http":
+            conn = Request(scope, receive, send)
+        else:
+            conn = WebSocket(scope, receive, send)
+    
+>       await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/starlette/middleware/exceptions.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function ServerErrorMiddleware.__call__.<locals>._send at 0x700836fd8250>
+
+    async def wrapped_app(scope: Scope, receive: Receive, send: Send) -> None:
+        response_started = False
+    
+        async def sender(message: Message) -> None:
+            nonlocal response_started
+    
+            if message["type"] == "http.response.start":
+                response_started = True
+            await send(message)
+    
+        try:
+            await app(scope, receive, sender)
+        except Exception as exc:
+            handler = None
+    
+            if isinstance(exc, HTTPException):
+                handler = status_handlers.get(exc.status_code)
+    
+            if handler is None:
+                handler = _lookup_exception_handler(exception_handlers, exc)
+    
+            if handler is None:
+>               raise exc
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/starlette/_exception_handler.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function ServerErrorMiddleware.__call__.<locals>._send at 0x700836fd8250>
+
+    async def wrapped_app(scope: Scope, receive: Receive, send: Send) -> None:
+        response_started = False
+    
+        async def sender(message: Message) -> None:
+            nonlocal response_started
+    
+            if message["type"] == "http.response.start":
+                response_started = True
+            await send(message)
+    
+        try:
+>           await app(scope, receive, sender)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/starlette/_exception_handler.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x700837992cf0>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x700836fd8510>
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        async with AsyncExitStack() as stack:
+            scope[self.context_name] = stack
+>           await self.app(scope, receive, send)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/fastapi/middleware/asyncexitstack.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fastapi.routing.APIRouter object at 0x70083793e190>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x700836fd8510>
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        """
+        The main entry point to the Router class.
+        """
+>       await self.middleware_stack(scope, receive, send)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/starlette/routing.py:683: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fastapi.routing.APIRouter object at 0x70083793e190>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x700836fd8510>
+
+    async def app(self, scope: Scope, receive: Receive, send: Send) -> None:
+        assert scope["type"] in ("http", "websocket", "lifespan")
+    
+        _apply_router_form_limits(scope, self.form_limits)
+        if "router" not in scope:
+            scope["router"] = self
+    
+        if scope["type"] == "lifespan":
+            await self.lifespan(scope, receive, send)
+            return
+    
+        partial: tuple[BaseRoute, Scope] | None = None
+        for route in self.routes:
+            match, child_scope = route.matches(scope)
+            if match == Match.FULL:
+                _update_scope(scope, child_scope)
+                _route_selected(
+                    scope=scope,
+                    path=getattr(route, "path_format", None),
+                    mount=isinstance(route, routing.Mount),
+                )
+>               await route.handle(scope, receive, send)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/fastapi/routing.py:2930: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = _IncludedRouter(original_router=<fastapi.routing.APIRouter object at 0x700837d32990>, include_context=_RouterIncludeCo...lse)], _effective_candidates_version=2, _effective_low_priority_routes=[], _effective_low_priority_routes_version=None)
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x700836fd8510>
+
+    async def handle(self, scope: Scope, receive: Receive, send: Send) -> None:
+        _apply_router_form_limits(scope, self.include_context.form_limits)
+        _get_fastapi_scope(scope)[_FASTAPI_INCLUDED_ROUTER_KEY] = self
+>       await self.original_router.handle(scope, receive, send)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/fastapi/routing.py:1917: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fastapi.routing.APIRouter object at 0x700837d32990>
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x700836fd8510>
+
+    async def handle(self, scope: Scope, receive: Receive, send: Send) -> None:
+        included_router = _get_scope_included_router(scope)
+        if (
+            isinstance(included_router, _IncludedRouter)
+            and included_router.original_router is self
+        ):
+>           await included_router._handle_selected(scope, receive, send)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/fastapi/routing.py:3016: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = _IncludedRouter(original_router=<fastapi.routing.APIRouter object at 0x700837d32990>, include_context=_RouterIncludeCo...lse)], _effective_candidates_version=2, _effective_low_priority_routes=[], _effective_low_priority_routes_version=None)
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x700836fd8510>
+
+    async def _handle_selected(
+        self, scope: Scope, receive: Receive, send: Send
+    ) -> None:
+        match, child_scope, route, effective_context = self._match(scope)
+        if match == Match.NONE or route is None:
+            default = wrap_app_with_body_limit(
+                self.original_router.default, self.include_context.max_body_size
+            )
+            await default(scope, receive, send)
+            return
+        _update_scope(scope, child_scope)
+        if isinstance(route, _IncludedRouter):
+            await route.handle(scope, receive, send)
+            return
+        if effective_context is not None:
+            _route_selected(
+                scope=scope,
+                path=getattr(effective_context.starlette_route, "path_format", None)
+                or effective_context.path_format,
+                mount=isinstance(route, routing.Mount),
+            )
+            _get_fastapi_scope(scope)[_FASTAPI_EFFECTIVE_ROUTE_CONTEXT_KEY] = (
+                effective_context
+            )
+            original_route = effective_context.original_route
+            if isinstance(original_route, APIRoute):
+                scope["route"] = original_route
+>               await original_route.handle(scope, receive, send)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/fastapi/routing.py:1946: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = APIRoute(path='/products', name='create_product', methods=['POST'])
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x700836fd8510>
+
+    async def handle(self, scope: Scope, receive: Receive, send: Send) -> None:
+        effective_context = _get_scope_effective_route_context(scope)
+        if effective_context is not None and effective_context.original_route is self:
+            methods = effective_context.methods
+            if methods and scope["method"] not in methods:
+                headers = {"Allow": ", ".join(methods)}
+                if "app" in scope:
+                    raise HTTPException(status_code=405, headers=headers)
+                response = PlainTextResponse(
+                    "Method Not Allowed", status_code=405, headers=headers
+                )
+                await response(scope, receive, send)
+                return
+            assert effective_context.app is not None
+>           await effective_context.app(scope, receive, send)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/fastapi/routing.py:1374: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x700836fd8510>
+
+    async def app(scope: Scope, receive: Receive, send: Send) -> None:
+        request = Request(scope, receive, send)
+    
+        async def app(scope: Scope, receive: Receive, send: Send) -> None:
+            # Starts customization
+            response_awaited = False
+            async with AsyncExitStack() as request_stack:
+                scope["fastapi_inner_astack"] = request_stack
+                async with AsyncExitStack() as function_stack:
+                    scope["fastapi_function_astack"] = function_stack
+                    response = await f(request)
+                await response(scope, receive, send)
+                # Continues customization
+                response_awaited = True
+            if not response_awaited:
+                raise FastAPIError(
+                    "Response not awaited. There's a high chance that the "
+                    "application code is raising an exception and a dependency with yield "
+                    "has a block with a bare except, or a block with except Exception, "
+                    "and is not raising the exception again. Read more about it in the "
+                    "docs: https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/#dependencies-with-yield-and-except"
+                )
+    
+        # Same as in Starlette
+>       await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/fastapi/routing.py:176: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x700836fd8510>
+
+    async def wrapped_app(scope: Scope, receive: Receive, send: Send) -> None:
+        response_started = False
+    
+        async def sender(message: Message) -> None:
+            nonlocal response_started
+    
+            if message["type"] == "http.response.start":
+                response_started = True
+            await send(message)
+    
+        try:
+            await app(scope, receive, sender)
+        except Exception as exc:
+            handler = None
+    
+            if isinstance(exc, HTTPException):
+                handler = status_handlers.get(exc.status_code)
+    
+            if handler is None:
+                handler = _lookup_exception_handler(exception_handlers, exc)
+    
+            if handler is None:
+>               raise exc
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/starlette/_exception_handler.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x700836fd8510>
+
+    async def wrapped_app(scope: Scope, receive: Receive, send: Send) -> None:
+        response_started = False
+    
+        async def sender(message: Message) -> None:
+            nonlocal response_started
+    
+            if message["type"] == "http.response.start":
+                response_started = True
+            await send(message)
+    
+        try:
+>           await app(scope, receive, sender)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/starlette/_exception_handler.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+scope = {'type': 'http', 'http_version': '1.1', 'method': 'POST', 'path': '/api/inventory/products', ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x70083799aa30>
+send = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x700836fd9170>
+
+    async def app(scope: Scope, receive: Receive, send: Send) -> None:
+        # Starts customization
+        response_awaited = False
+        async with AsyncExitStack() as request_stack:
+            scope["fastapi_inner_astack"] = request_stack
+            async with AsyncExitStack() as function_stack:
+                scope["fastapi_function_astack"] = function_stack
+>               response = await f(request)
+                           ^^^^^^^^^^^^^^^^
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/fastapi/routing.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = <starlette.requests.Request object at 0x70083794bc50>
+
+    async def app(request: Request) -> Response:
+        telemetry_data = get_telemetry_data()
+        if telemetry_data is not None:
+            telemetry_data.request = request
+        response: Response | None = None
+        file_stack = request.scope.get("fastapi_middleware_astack")
+        assert isinstance(file_stack, AsyncExitStack), (
+            "fastapi_middleware_astack not found in request scope"
+        )
+    
+        # Extract endpoint context for error messages
+        endpoint_ctx = (
+            _extract_endpoint_context(dependant.call)
+            if dependant.call
+            else EndpointContext()
+        )
+    
+        if dependant.path:
+            # For mounted sub-apps, include the mount path prefix
+            mount_path = request.scope.get("root_path", "").rstrip("/")
+            endpoint_ctx["path"] = f"{request.method} {mount_path}{dependant.path}"
+    
+        # Read body and auto-close files
+        try:
+            body: Any = Undefined
+            if body_field:
+                if is_body_form:
+                    limits = _resolve_form_limits(
+                        request.scope.get(_FASTAPI_SCOPE_KEY, {}), form_limits
+                    )
+                    body = await request.form(**limits)
+                    file_stack.push_async_callback(body.close)
+                else:
+                    body_bytes = await request.body()
+                    if body_bytes:
+                        json_body: Any = Undefined
+                        content_type_value = request.headers.get("content-type")
+                        if not content_type_value:
+                            if not actual_strict_content_type:
+                                json_body = await request.json()
+                        else:
+                            message = email.message.Message()
+                            message["content-type"] = content_type_value
+                            if message.get_content_maintype() == "application":
+                                subtype = message.get_content_subtype()
+                                if subtype == "json" or subtype.endswith("+json"):
+                                    json_body = await request.json()
+                        if json_body is not Undefined:
+                            body = json_body
+                        else:
+                            body = body_bytes
+        except json.JSONDecodeError as e:
+            validation_error = RequestValidationError(
+                [
+                    {
+                        "type": "json_invalid",
+                        "loc": ("body", e.pos),
+                        "msg": "JSON decode error",
+                        "input": {},
+                        "ctx": {"error": e.msg},
+                    }
+                ],
+                body=e.doc,
+                endpoint_ctx=endpoint_ctx,
+            )
+            _validation_failed(validation_error)
+            raise validation_error from e
+        except HTTPException:
+            # If a middleware raises an HTTPException, it should be raised again
+            raise
+        except Exception as e:
+            if MAX_BODY_SIZE_SCOPE_KEY in request.scope and (
+                error := get_body_limit_error(e)
+            ):
+                raise error from e
+            http_error = HTTPException(
+                status_code=400, detail="There was an error parsing the body"
+            )
+            raise http_error from e
+    
+        if telemetry_data is not None:
+            telemetry_data.body = None if body is Undefined else body
+    
+        # Solve dependencies and run path operation function, auto-closing dependencies
+        errors: list[Any] = []
+        async_exit_stack = request.scope.get("fastapi_inner_astack")
+        assert isinstance(async_exit_stack, AsyncExitStack), (
+            "fastapi_inner_astack not found in request scope"
+        )
+        with _operation(name="dependencies", function=dependant.call):
+            solved_result = await solve_dependencies(
+                request=request,
+                dependant=dependant,
+                body=body,
+                dependency_overrides_provider=dependency_overrides_provider,
+                async_exit_stack=async_exit_stack,
+                embed_body_fields=embed_body_fields,
+            )
+            if telemetry_data is not None:
+                telemetry_data.values = solved_result.values
+                telemetry_data.errors = solved_result.errors
+        errors = solved_result.errors
+        assert dependant.call  # For types
+        if not errors:
+            # Shared serializer for stream items (JSONL and SSE).
+            # Validates against stream_item_field when set, then
+            # serializes to JSON bytes.
+            def _serialize_data(data: Any) -> bytes:
+                if stream_item_field:
+                    value, errors_ = stream_item_field.validate(
+                        data, {}, loc=("response",)
+                    )
+                    if errors_:
+                        ctx = endpoint_ctx or EndpointContext()
+                        raise ResponseValidationError(
+                            errors=errors_,
+                            body=data,
+                            endpoint_ctx=ctx,
+                        )
+                    return stream_item_field.serialize_json(
+                        value,
+                        include=response_model_include,
+                        exclude=response_model_exclude,
+                        by_alias=response_model_by_alias,
+                        exclude_unset=response_model_exclude_unset,
+                        exclude_defaults=response_model_exclude_defaults,
+                        exclude_none=response_model_exclude_none,
+                    )
+                else:
+                    data = jsonable_encoder(data)
+                    return json.dumps(_normalize_non_finite_floats(data)).encode(
+                        "utf-8"
+                    )
+    
+            if is_sse_stream:
+                # Generator endpoint: stream as Server-Sent Events
+                gen = dependant.call(**solved_result.values)
+    
+                def _serialize_sse_item(item: Any) -> bytes:
+                    if isinstance(item, ServerSentEvent):
+                        # User controls the event structure.
+                        # Serialize the data payload if present.
+                        # For ServerSentEvent items we skip stream_item_field
+                        # validation (the user may mix types intentionally).
+                        if item.raw_data is not None:
+                            data_str: str | None = item.raw_data
+                        elif item.data is not None:
+                            if hasattr(item.data, "model_dump_json"):
+                                data_str = item.data.model_dump_json()
+                            else:
+                                data_str = json.dumps(
+                                    _normalize_non_finite_floats(
+                                        jsonable_encoder(item.data)
+                                    )
+                                )
+                        else:
+                            data_str = None
+                        return format_sse_event(
+                            data_str=data_str,
+                            event=item.event,
+                            id=item.id,
+                            retry=item.retry,
+                            comment=item.comment,
+                        )
+                    else:
+                        # Plain object: validate + serialize via
+                        # stream_item_field (if set) and wrap in data field
+                        return format_sse_event(
+                            data_str=_serialize_data(item).decode("utf-8")
+                        )
+    
+                if _is_async_gen_callable(dependant.call):
+                    sse_aiter: AsyncIterator[Any] = gen.__aiter__()
+                else:
+                    sse_aiter = iterate_in_threadpool(gen)
+    
+                @asynccontextmanager
+                async def _sse_producer_cm() -> AsyncGenerator[
+                    ObjectReceiveStream[bytes]
+                ]:
+                    # Use a memory stream to decouple generator iteration
+                    # from the keepalive timer. A producer task pulls items
+                    # from the generator independently, so
+                    # `anyio.fail_after` never wraps the generator's
+                    # `__anext__` directly - avoiding CancelledError that
+                    # would finalize the generator and also working for sync
+                    # generators running in a thread pool.
+                    #
+                    # This context manager is entered on the request-scoped
+                    # AsyncExitStack so its __aexit__ (which cancels the
+                    # task group) is called by the exit stack after the
+                    # streaming response completes — not by async generator
+                    # finalization via GeneratorExit.
+                    # Ref: https://peps.python.org/pep-0789/
+                    send_stream, receive_stream = anyio.create_memory_object_stream[
+                        bytes
+                    ](max_buffer_size=1)
+    
+                    async def _producer() -> None:
+                        async with send_stream:
+                            async for raw_item in sse_aiter:
+                                await send_stream.send(_serialize_sse_item(raw_item))
+    
+                    send_keepalive, receive_keepalive = (
+                        anyio.create_memory_object_stream[bytes](max_buffer_size=1)
+                    )
+    
+                    async def _keepalive_inserter() -> None:
+                        """Read from the producer and forward to the output,
+                        inserting keepalive comments on timeout."""
+                        async with send_keepalive, receive_stream:
+                            try:
+                                while True:
+                                    try:
+                                        with anyio.fail_after(_PING_INTERVAL):
+                                            data = await receive_stream.receive()
+                                        await send_keepalive.send(data)
+                                    except TimeoutError:
+                                        await send_keepalive.send(KEEPALIVE_COMMENT)
+                            except anyio.EndOfStream:
+                                pass
+    
+                    async with anyio.create_task_group() as tg:
+                        tg.start_soon(_producer)
+                        tg.start_soon(_keepalive_inserter)
+                        yield receive_keepalive
+                        tg.cancel_scope.cancel()
+    
+                # Enter the SSE context manager on the request-scoped
+                # exit stack. The stack outlives the streaming response,
+                # so __aexit__ runs via proper structured teardown, not
+                # via GeneratorExit thrown into an async generator.
+                sse_receive_stream = await async_exit_stack.enter_async_context(
+                    _sse_producer_cm()
+                )
+                # Ensure the receive stream is closed when the exit stack
+                # unwinds, preventing ResourceWarning from __del__.
+                async_exit_stack.push_async_callback(sse_receive_stream.aclose)
+    
+                async def _sse_with_checkpoints(
+                    stream: ObjectReceiveStream[bytes],
+                ) -> AsyncIterator[bytes]:
+                    async for data in stream:
+                        yield data
+                        # Guarantee a checkpoint so cancellation can be
+                        # delivered even when the producer is faster than
+                        # the consumer and receive() never suspends.
+                        await anyio.sleep(0)
+    
+                sse_stream_content: AsyncIterator[bytes] | Iterator[bytes] = (
+                    _sse_with_checkpoints(sse_receive_stream)
+                )
+    
+                response_args = _build_response_args(
+                    status_code=status_code, solved_result=solved_result
+                )
+                response = StreamingResponse(
+                    sse_stream_content,
+                    media_type="text/event-stream",
+                    **response_args,
+                )
+                response.headers["Cache-Control"] = "no-cache"
+                # For Nginx proxies to not buffer server sent events
+                response.headers["X-Accel-Buffering"] = "no"
+                response.headers.raw.extend(solved_result.response.headers.raw)
+            elif is_json_stream:
+                # Generator endpoint: stream as JSONL
+                gen = dependant.call(**solved_result.values)
+    
+                def _serialize_item(item: Any) -> bytes:
+                    return _serialize_data(item) + b"\n"
+    
+                if _is_async_gen_callable(dependant.call):
+    
+                    async def _async_stream_jsonl() -> AsyncIterator[bytes]:
+                        async for item in gen:
+                            yield _serialize_item(item)
+                            # To allow for cancellation to trigger
+                            # Ref: https://github.com/fastapi/fastapi/issues/14680
+                            await anyio.sleep(0)
+    
+                    jsonl_stream_content: AsyncIterator[bytes] | Iterator[bytes] = (
+                        _async_stream_jsonl()
+                    )
+                else:
+    
+                    def _sync_stream_jsonl() -> Iterator[bytes]:
+                        for item in gen:  # ty: ignore[not-iterable]
+                            yield _serialize_item(item)
+    
+                    jsonl_stream_content = _sync_stream_jsonl()
+    
+                response_args = _build_response_args(
+                    status_code=status_code, solved_result=solved_result
+                )
+                response = StreamingResponse(
+                    jsonl_stream_content,
+                    media_type="application/jsonl",
+                    **response_args,
+                )
+                response.headers.raw.extend(solved_result.response.headers.raw)
+            elif _is_async_gen_callable(dependant.call) or _is_gen_callable(
+                dependant.call
+            ):
+                # Raw streaming with explicit response_class (e.g. StreamingResponse)
+                gen = dependant.call(**solved_result.values)
+                if _is_async_gen_callable(dependant.call):
+    
+                    async def _async_stream_raw(
+                        async_gen: AsyncIterator[Any],
+                    ) -> AsyncIterator[Any]:
+                        async for chunk in async_gen:
+                            yield chunk
+                            # To allow for cancellation to trigger
+                            # Ref: https://github.com/fastapi/fastapi/issues/14680
+                            await anyio.sleep(0)
+    
+                    gen = _async_stream_raw(gen)
+                response_args = _build_response_args(
+                    status_code=status_code, solved_result=solved_result
+                )
+                response = actual_response_class(content=gen, **response_args)
+                response.headers.raw.extend(solved_result.response.headers.raw)
+            else:
+>               raw_response = await run_endpoint_function(
+                    dependant=dependant,
+                    values=solved_result.values,
+                    is_coroutine=is_coroutine,
+                )
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/fastapi/routing.py:763: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dependant = Dependant(path_params=[], query_params=[], header_params=[], cookie_params=[], body_params=[ModelField(field_info=Body...pes=None, parent_oauth_scopes=None, use_cache=True, path='/api/inventory/products', scope='function', concurrency=None)
+values = {'db': <sqlalchemy.orm.session.Session object at 0x700836fec2f0>, 'product': ProductCreate(sku='SKU-SHIP-df7b4dbb', name='طماطم', category='خضار', quantity=100, max_temperature=8.0, expiry_date=datetime.datetime(2027, 1, 1, 0, 0))}
+is_coroutine = False
+
+    async def run_endpoint_function(
+        *, dependant: Dependant, values: dict[str, Any], is_coroutine: bool
+    ) -> Any:
+        # Only called by get_request_handler. Has been split into its own function to
+        # facilitate profiling endpoints, since inner functions are harder to profile.
+        assert dependant.call is not None, "dependant.call must be a function"
+    
+        if is_coroutine:
+            with _operation(name="endpoint", function=dependant.call):
+                return await dependant.call(**values)
+        else:
+>           return await run_in_threadpool(
+                _run_sync_endpoint, function=dependant.call, arguments=values
+            )
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/fastapi/routing.py:384: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = functools.partial(<function _run_sync_endpoint at 0x700839148930>, function=<function create_product at 0x700837a21e80...', name='طماطم', category='خضار', quantity=100, max_temperature=8.0, expiry_date=datetime.datetime(2027, 1, 1, 0, 0))})
+args = ()
+kwargs = {'function': <function create_product at 0x700837a21e80>, 'arguments': {'db': <sqlalchemy.orm.session.Session object a...', name='طماطم', category='خضار', quantity=100, max_temperature=8.0, expiry_date=datetime.datetime(2027, 1, 1, 0, 0))}}
+
+    async def run_in_threadpool(func: Callable[P, T], *args: P.args, **kwargs: P.kwargs) -> T:
+        func = functools.partial(func, *args, **kwargs)
+>       return await anyio.to_thread.run_sync(func)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/starlette/concurrency.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = functools.partial(<function _run_sync_endpoint at 0x700839148930>, function=<function create_product at 0x700837a21e80...', name='طماطم', category='خضار', quantity=100, max_temperature=8.0, expiry_date=datetime.datetime(2027, 1, 1, 0, 0))})
+abandon_on_cancel = False, cancellable = None, limiter = None, args = ()
+
+    async def run_sync(
+        func: Callable[[Unpack[PosArgsT]], T_Retval],
+        *args: Unpack[PosArgsT],
+        abandon_on_cancel: bool = False,
+        cancellable: bool | None = None,
+        limiter: CapacityLimiter | None = None,
+    ) -> T_Retval:
+        """
+        Call the given function with the given arguments in a worker thread.
+    
+        If the ``abandon_on_cancel`` option is enabled and the task waiting for its
+        completion is cancelled, the thread will still run its course but its
+        return value (or any raised exception) will be ignored.
+    
+        :param func: a callable
+        :param args: positional arguments for the callable
+        :param abandon_on_cancel: ``True`` to abandon the thread (leaving it to run
+            unchecked on own) if the host task is cancelled, ``False`` to ignore
+            cancellations in the host task until the operation has completed in the worker
+            thread
+        :param cancellable: deprecated alias of ``abandon_on_cancel``; will override
+            ``abandon_on_cancel`` if both parameters are passed
+        :param limiter: capacity limiter to use to limit the total amount of threads running
+            (if omitted, the default limiter is used)
+        :raises NoEventLoopError: if no supported asynchronous event loop is running in the
+            current thread
+        :return: an awaitable that yields the return value of the function.
+    
+        """
+        if cancellable is not None:
+            abandon_on_cancel = cancellable
+            warn(
+                "The `cancellable=` keyword argument to `anyio.to_thread.run_sync` is "
+                "deprecated since AnyIO 4.1.0; use `abandon_on_cancel=` instead",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+    
+>       return await get_async_backend().run_sync_in_worker_thread(
+            func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        )
+
+/home/codespace/.local/lib/python3.14/site-packages/anyio/to_thread.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'anyio._backends._asyncio.AsyncIOBackend'>
+func = functools.partial(<function _run_sync_endpoint at 0x700839148930>, function=<function create_product at 0x700837a21e80...', name='طماطم', category='خضار', quantity=100, max_temperature=8.0, expiry_date=datetime.datetime(2027, 1, 1, 0, 0))})
+args = (), abandon_on_cancel = False, limiter = None
+
+    @classmethod
+    async def run_sync_in_worker_thread(  # type: ignore[return]
+        cls,
+        func: Callable[[Unpack[PosArgsT]], T_Retval],
+        args: tuple[Unpack[PosArgsT]],
+        abandon_on_cancel: bool = False,
+        limiter: BaseCapacityLimiter | None = None,
+    ) -> T_Retval:
+        await cls.checkpoint()
+    
+        # If this is the first run in this event loop thread, set up the necessary
+        # variables
+        try:
+            idle_workers = _threadpool_idle_workers.get()
+            workers = _threadpool_workers.get()
+        except LookupError:
+            idle_workers = deque()
+            workers = set()
+            _threadpool_idle_workers.set(idle_workers)
+            _threadpool_workers.set(workers)
+    
+        async with limiter or cls.current_default_thread_limiter():
+            with CancelScope(shield=not abandon_on_cancel) as scope:
+                future = asyncio.Future[T_Retval]()
+                root_task = find_root_task()
+                if not idle_workers:
+                    worker = WorkerThread(root_task, workers, idle_workers)
+                    worker.start()
+                    workers.add(worker)
+                    root_task.add_done_callback(worker.stop, context=Context())
+                else:
+                    worker = idle_workers.pop()
+    
+                    # Prune any other workers that have been idle for MAX_IDLE_TIME
+                    # seconds or longer
+                    now = cls.current_time()
+                    while idle_workers:
+                        if (
+                            now - idle_workers[0].idle_since
+                            < WorkerThread.MAX_IDLE_TIME
+                        ):
+                            break
+    
+                        expired_worker = idle_workers.popleft()
+                        expired_worker.root_task.remove_done_callback(
+                            expired_worker.stop
+                        )
+                        expired_worker.stop()
+    
+                context = copy_context()
+                context.run(set_current_async_library, None)
+                if abandon_on_cancel or scope._parent_scope is None:
+                    worker_scope = scope
+                else:
+                    worker_scope = scope._parent_scope
+    
+                worker.queue.put_nowait((context, func, args, future, worker_scope))
+>               return await future
+                       ^^^^^^^^^^^^
+
+/home/codespace/.local/lib/python3.14/site-packages/anyio/_backends/_asyncio.py:2706: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <WorkerThread(AnyIO worker thread, stopped daemon 123180584601280)>
+
+    def run(self) -> None:
+        with claim_worker_thread(AsyncIOBackend, self.loop):
+            while True:
+                item = self.queue.get()
+                if item is None:
+                    # Shutdown command received
+                    return
+    
+                context, func, args, future, cancel_scope = item
+                if not future.cancelled():
+                    result = None
+                    exception: BaseException | None = None
+                    threadlocals.current_cancel_scope = cancel_scope
+                    try:
+>                       result = context.run(func, *args)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/codespace/.local/lib/python3.14/site-packages/anyio/_backends/_asyncio.py:1100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+function = <function create_product at 0x700837a21e80>
+arguments = {'db': <sqlalchemy.orm.session.Session object at 0x700836fec2f0>, 'product': ProductCreate(sku='SKU-SHIP-df7b4dbb', name='طماطم', category='خضار', quantity=100, max_temperature=8.0, expiry_date=datetime.datetime(2027, 1, 1, 0, 0))}
+
+    def _run_sync_endpoint(
+        *, function: Callable[..., Any], arguments: dict[str, Any]
+    ) -> Any:
+        with _operation(name="endpoint", function=function):
+>           return function(**arguments)
+                   ^^^^^^^^^^^^^^^^^^^^^
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/fastapi/telemetry/_api.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+product = ProductCreate(sku='SKU-SHIP-df7b4dbb', name='طماطم', category='خضار', quantity=100, max_temperature=8.0, expiry_date=datetime.datetime(2027, 1, 1, 0, 0))
+db = <sqlalchemy.orm.session.Session object at 0x700836fec2f0>
+
+    @router.post("/products")
+    def create_product(product: ProductCreate, db: Session = Depends(get_db)):
+>       return InventoryService.register_product(db, product)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+routers/inventory.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+db = <sqlalchemy.orm.session.Session object at 0x700836fec2f0>
+product_data = ProductCreate(sku='SKU-SHIP-df7b4dbb', name='طماطم', category='خضار', quantity=100, max_temperature=8.0, expiry_date=datetime.datetime(2027, 1, 1, 0, 0))
+
+    @staticmethod
+    def register_product(db, product_data):
+>       existing = db.query().filter().first()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+services/inventory_service.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.orm.query.Query object at 0x700836fe07d0>
+
+    def first(self) -> Optional[_T]:
+        """Return the first result of this ``Query`` or
+        None if the result doesn't contain any row.
+    
+        first() applies a limit of one within the generated SQL, so that
+        only one primary entity row is generated on the server side
+        (note this may consist of multiple result rows if join-loaded
+        collections are present).
+    
+        Calling :meth:`_query.Query.first`
+        results in an execution of the underlying
+        query.
+    
+        .. seealso::
+    
+            :meth:`_query.Query.one`
+    
+            :meth:`_query.Query.one_or_none`
+    
+            :meth:`_engine.Result.first` - v2 comparable method.
+    
+            :meth:`_engine.Result.scalars` - v2 comparable method.
+    
+        """
+        # replicates limit(1) behavior
+        if self._statement is not None:
+            return self._iter().first()  # type: ignore[return-value]
+        else:
+>           return self.limit(1)._iter().first()  # type: ignore[return-value]
+                   ^^^^^^^^^^^^^^^^^^^^^
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/orm/query.py:2823: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.orm.query.Query object at 0x700836fe0910>
+
+    def _iter(self) -> Union[ScalarResult[_T], Result[_T]]:
+        # new style execution.
+        params = self._params
+    
+        statement = self._statement_20()
+>       result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+            statement,
+            params,
+            execution_options={"_sa_orm_load_options": self.load_options},
+        )
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/orm/query.py:2921: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.orm.session.Session object at 0x700836fec2f0>
+statement = <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>
+params = immutabledict({})
+execution_options = {'_sa_orm_load_options': default_load_options(_legacy_uniquing=True)}
+bind_arguments = None, _parent_execute_state = None, _add_event = None
+
+    def execute(
+        self,
+        statement: Executable,
+        params: Optional[_CoreAnyExecuteParams] = None,
+        *,
+        execution_options: OrmExecuteOptionsParameter = util.EMPTY_DICT,
+        bind_arguments: Optional[_BindArguments] = None,
+        _parent_execute_state: Optional[Any] = None,
+        _add_event: Optional[Any] = None,
+    ) -> Result[Unpack[TupleAny]]:
+        r"""Execute a SQL expression construct.
+    
+        Returns a :class:`_engine.Result` object representing
+        results of the statement execution.
+    
+        E.g.::
+    
+            from sqlalchemy import select
+    
+            result = session.execute(select(User).where(User.id == 5))
+    
+        The API contract of :meth:`_orm.Session.execute` is similar to that
+        of :meth:`_engine.Connection.execute`, the :term:`2.0 style` version
+        of :class:`_engine.Connection`.
+    
+        .. versionchanged:: 1.4 the :meth:`_orm.Session.execute` method is
+           now the primary point of ORM statement execution when using
+           :term:`2.0 style` ORM usage.
+    
+        :param statement:
+            An executable statement (i.e. an :class:`.Executable` expression
+            such as :func:`_expression.select`).
+    
+        :param params:
+            Optional dictionary, or list of dictionaries, containing
+            bound parameter values.   If a single dictionary, single-row
+            execution occurs; if a list of dictionaries, an
+            "executemany" will be invoked.  The keys in each dictionary
+            must correspond to parameter names present in the statement.
+    
+        :param execution_options: optional dictionary of execution options,
+         which will be associated with the statement execution.  This
+         dictionary can provide a subset of the options that are accepted
+         by :meth:`_engine.Connection.execution_options`, and may also
+         provide additional options understood only in an ORM context.
+    
+         The execution_options are passed along to methods like
+         :meth:`.Connection.execute` on :class:`.Connection` giving the
+         highest priority to execution_options that are passed to this
+         method explicitly, then the options that are present on the
+         statement object if any, and finally those options present
+         session-wide.
+    
+         .. seealso::
+    
+            :ref:`orm_queryguide_execution_options` - ORM-specific execution
+            options
+    
+        :param bind_arguments: dictionary of additional arguments to determine
+         the bind.  May include "mapper", "bind", or other custom arguments.
+         Contents of this dictionary are passed to the
+         :meth:`.Session.get_bind` method.
+    
+        :return: a :class:`_engine.Result` object.
+    
+    
+        """
+>       return self._execute_internal(
+            statement,
+            params,
+            execution_options=execution_options,
+            bind_arguments=bind_arguments,
+            _parent_execute_state=_parent_execute_state,
+            _add_event=_add_event,
+        )
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/orm/session.py:2555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.orm.session.Session object at 0x700836fec2f0>
+statement = <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>
+params = immutabledict({})
+execution_options = {'_sa_orm_load_options': default_load_options(_legacy_uniquing=True)}
+bind_arguments = {'clause': <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>}
+_parent_execute_state = None, _add_event = None, _scalar_result = False
+
+    def _execute_internal(
+        self,
+        statement: Executable,
+        params: Optional[_CoreAnyExecuteParams] = None,
+        *,
+        execution_options: OrmExecuteOptionsParameter = util.EMPTY_DICT,
+        bind_arguments: Optional[_BindArguments] = None,
+        _parent_execute_state: Optional[Any] = None,
+        _add_event: Optional[Any] = None,
+        _scalar_result: bool = False,
+    ) -> Any:
+        statement = coercions.expect(roles.StatementRole, statement)
+    
+        if not bind_arguments:
+            bind_arguments = {}
+        else:
+            bind_arguments = dict(bind_arguments)
+    
+        if (
+            statement._propagate_attrs.get("compile_state_plugin", None)
+            == "orm"
+        ):
+            compile_state_cls = CompileState._get_plugin_class_for_plugin(
+                statement, "orm"
+            )
+            if TYPE_CHECKING:
+                assert isinstance(
+                    compile_state_cls, context._AbstractORMCompileState
+                )
+        else:
+            compile_state_cls = None
+            bind_arguments.setdefault("clause", statement)
+    
+        combined_execution_options: util.immutabledict[str, Any] = (
+            util.coerce_to_immutabledict(execution_options)
+        )
+        if self.execution_options:
+            # merge given execution options with session-wide execution
+            # options.  if the statement also has execution_options,
+            # maintain priority of session.execution_options ->
+            # statement.execution_options -> method passed execution_options
+            # by omitting from the base execution options those keys that
+            # will come from the statement
+            if statement._execution_options:
+                combined_execution_options = util.immutabledict(
+                    {
+                        k: v
+                        for k, v in self.execution_options.items()
+                        if k not in statement._execution_options
+                    }
+                ).union(combined_execution_options)
+            else:
+                combined_execution_options = self.execution_options.union(
+                    combined_execution_options
+                )
+    
+        if _parent_execute_state:
+            events_todo = _parent_execute_state._remaining_events()
+        else:
+            events_todo = self.dispatch.do_orm_execute
+            if _add_event:
+                events_todo = list(events_todo) + [_add_event]
+    
+        if events_todo:
+            # save the original execution options before
+            # orm_pre_session_exec processes them, so that we can pass
+            # the unprocessed options (plus any explicit updates from event
+            # hooks) to the second orm_pre_session_exec call.  This
+            # prevents internal state like _sa_orm_load_options and
+            # yield_per from the first call leaking into the second call,
+            # which would otherwise cause issues like yield_per incorrectly
+            # propagating into post-load (selectinload etc.) queries.
+            # part of #13301.
+            original_execution_options = combined_execution_options
+    
+            if compile_state_cls is not None:
+                # for event handlers, do the orm_pre_session_exec
+                # pass ahead of the event handlers, so that things like
+                # .load_options, .update_delete_options etc. are populated.
+                # is_pre_event=True allows the hook to hold off on things
+                # it doesn't want to do twice, including autoflush as well
+                # as "pre fetch" for DML, etc.
+                (
+                    statement,
+                    combined_execution_options,
+                    params,
+                ) = compile_state_cls.orm_pre_session_exec(
+                    self,
+                    statement,
+                    params,
+                    combined_execution_options,
+                    bind_arguments,
+                    True,
+                )
+    
+            orm_exec_state = ORMExecuteState(
+                self,
+                statement,
+                params,
+                combined_execution_options,
+                bind_arguments,
+                compile_state_cls,
+                events_todo,
+            )
+            for idx, fn in enumerate(events_todo):
+                orm_exec_state._starting_event_idx = idx
+                fn_result: Optional[Result[Unpack[TupleAny]]] = fn(
+                    orm_exec_state
+                )
+                if fn_result:
+                    if _scalar_result:
+                        return fn_result.scalar()
+                    else:
+                        return fn_result
+    
+            statement = orm_exec_state.statement
+            params = orm_exec_state.parameters
+    
+            # use the original execution options plus only the explicit
+            # updates from event hooks, not the processed options from
+            # the first orm_pre_session_exec call
+            combined_execution_options = original_execution_options.union(
+                orm_exec_state._update_execution_options
+            )
+    
+        if compile_state_cls is not None:
+            # now run orm_pre_session_exec() "for real".   if there were
+            # event hooks, this will re-run the steps that interpret
+            # new execution_options into load_options / update_delete_options,
+            # which we assume the event hook might have updated.
+            # autoflush will also be invoked in this step if enabled.
+            (
+                statement,
+                combined_execution_options,
+                params,
+            ) = compile_state_cls.orm_pre_session_exec(
+                self,
+                statement,
+                params,
+                combined_execution_options,
+                bind_arguments,
+                False,
+            )
+        else:
+            # Issue #9809: unconditionally autoflush for Core statements
+            self._autoflush()
+    
+        bind = self.get_bind(**bind_arguments)
+    
+        conn = self._connection_for_bind(bind)
+    
+        if _scalar_result and not compile_state_cls:
+            if TYPE_CHECKING:
+                params = cast(_CoreSingleExecuteParams, params)
+            return conn.scalar(
+                statement,
+                params or {},
+                execution_options=combined_execution_options,
+            )
+    
+        if compile_state_cls:
+            result: Result[Unpack[TupleAny]] = (
+>               compile_state_cls.orm_execute_statement(
+                    self,
+                    statement,
+                    params or {},
+                    combined_execution_options,
+                    bind_arguments,
+                    conn,
+                )
+            )
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/orm/session.py:2445: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'sqlalchemy.orm.context._ORMSelectCompileState'>
+session = <sqlalchemy.orm.session.Session object at 0x700836fec2f0>
+statement = <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>
+params = {}
+execution_options = immutabledict({'_sa_orm_load_options': default_load_options(_legacy_uniquing=True), '_result_disable_adapt_to_context': True})
+bind_arguments = {'clause': <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>}
+conn = <sqlalchemy.engine.base.Connection object at 0x70083793b1d0>
+
+    @classmethod
+    def orm_execute_statement(
+        cls,
+        session,
+        statement,
+        params,
+        execution_options,
+        bind_arguments,
+        conn,
+    ) -> Result:
+>       result = conn.execute(
+            statement, params or {}, execution_options=execution_options
+        )
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/orm/context.py:367: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.engine.base.Connection object at 0x70083793b1d0>
+statement = <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>
+parameters = {}
+execution_options = immutabledict({'_sa_orm_load_options': default_load_options(_legacy_uniquing=True), '_result_disable_adapt_to_context': True})
+
+    def execute(
+        self,
+        statement: Executable,
+        parameters: Optional[_CoreAnyExecuteParams] = None,
+        *,
+        execution_options: Optional[CoreExecuteOptionsParameter] = None,
+    ) -> CursorResult[Unpack[TupleAny]]:
+        r"""Executes a SQL statement construct and returns a
+        :class:`_engine.CursorResult`.
+    
+        :param statement: The statement to be executed.  This is always
+         an object that is in both the :class:`_expression.ClauseElement` and
+         :class:`_expression.Executable` hierarchies, including:
+    
+         * :class:`_expression.Select`
+         * :class:`_expression.Insert`, :class:`_expression.Update`,
+           :class:`_expression.Delete`
+         * :class:`_expression.TextClause` and
+           :class:`_expression.TextualSelect`
+         * :class:`_schema.DDL` and objects which inherit from
+           :class:`_schema.ExecutableDDLElement`
+    
+        :param parameters: parameters which will be bound into the statement.
+         This may be either a dictionary of parameter names to values,
+         or a mutable sequence (e.g. a list) of dictionaries.  When a
+         list of dictionaries is passed, the underlying statement execution
+         will make use of the DBAPI ``cursor.executemany()`` method.
+         When a single dictionary is passed, the DBAPI ``cursor.execute()``
+         method will be used.
+    
+        :param execution_options: optional dictionary of execution options,
+         which will be associated with the statement execution.  This
+         dictionary can provide a subset of the options that are accepted
+         by :meth:`_engine.Connection.execution_options`.
+    
+        :return: a :class:`_engine.Result` object.
+    
+        """
+        distilled_parameters = _distill_params_20(parameters)
+        try:
+            meth = statement._execute_on_connection
+        except AttributeError as err:
+            raise exc.ObjectNotExecutableError(statement) from err
+        else:
+>           return meth(
+                self,
+                distilled_parameters,
+                execution_options or NO_OPTIONS,
+            )
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/engine/base.py:1494: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>
+connection = <sqlalchemy.engine.base.Connection object at 0x70083793b1d0>
+distilled_params = [{}]
+execution_options = immutabledict({'_sa_orm_load_options': default_load_options(_legacy_uniquing=True), '_result_disable_adapt_to_context': True})
+
+    def _execute_on_connection(
+        self,
+        connection: Connection,
+        distilled_params: _CoreMultiExecuteParams,
+        execution_options: CoreExecuteOptionsParameter,
+    ) -> Result[Unpack[TupleAny]]:
+        if self.supports_execution:
+            if TYPE_CHECKING:
+                assert isinstance(self, Executable)
+>           return connection._execute_clauseelement(
+                self, distilled_params, execution_options
+            )
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/sql/elements.py:534: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.engine.base.Connection object at 0x70083793b1d0>
+elem = <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>
+distilled_parameters = [{}]
+execution_options = immutabledict({'_sa_orm_load_options': default_load_options(_legacy_uniquing=True), '_result_disable_adapt_to_context': True})
+
+    def _execute_clauseelement(
+        self,
+        elem: Executable,
+        distilled_parameters: _CoreMultiExecuteParams,
+        execution_options: CoreExecuteOptionsParameter,
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """Execute a sql.ClauseElement object."""
+    
+        exec_opts = elem._execution_options.merge_with(
+            self._execution_options, execution_options
+        )
+    
+        has_events = self._has_events or self.engine._has_events
+        if has_events:
+            (
+                elem,
+                distilled_parameters,
+                event_multiparams,
+                event_params,
+            ) = self._invoke_before_exec_event(
+                elem, distilled_parameters, exec_opts
+            )
+    
+        if distilled_parameters:
+            # ensure we don't retain a link to the view object for keys()
+            # which links to the values, which we don't want to cache
+            keys = sorted(distilled_parameters[0])
+            for_executemany = len(distilled_parameters) > 1
+        else:
+            keys = []
+            for_executemany = False
+    
+        dialect = self.dialect
+    
+        schema_translate_map = exec_opts.get("schema_translate_map", None)
+    
+        compiled_cache: Optional[CompiledCacheType] = exec_opts.get(
+            "compiled_cache", self.engine._compiled_cache
+        )
+    
+        compiled_sql, extracted_params, param_dict, cache_hit = (
+>           elem._compile_w_cache(
+                dialect=dialect,
+                compiled_cache=compiled_cache,
+                column_keys=keys,
+                for_executemany=for_executemany,
+                schema_translate_map=schema_translate_map,
+                linting=self.dialect.compiler_linting | compiler.WARN_LINTING,
+            )
+        )
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/engine/base.py:1705: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>
+dialect = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x70083794a5d0>
+compiled_cache = <sqlalchemy.util._collections.LRUCache object at 0x700837989b70>
+column_keys = [], for_executemany = False, schema_translate_map = None
+kw = {'linting': 3}
+
+    def _compile_w_cache(
+        self,
+        dialect: Dialect,
+        *,
+        compiled_cache: Optional[CompiledCacheType],
+        column_keys: List[str],
+        for_executemany: bool = False,
+        schema_translate_map: Optional[SchemaTranslateMapType] = None,
+        **kw: Any,
+    ) -> tuple[
+        Compiled,
+        Sequence[BindParameter[Any]] | None,
+        _CoreSingleExecuteParams | None,
+        CacheStats,
+    ]:
+        elem_cache_key: Optional[CacheKey]
+    
+        if compiled_cache is not None and dialect._supports_statement_cache:
+            elem_cache_key = self._generate_cache_key()
+        else:
+            elem_cache_key = None
+    
+        extracted_params: Optional[Sequence[BindParameter[Any]]]
+        if elem_cache_key is not None:
+            if TYPE_CHECKING:
+                assert compiled_cache is not None
+    
+            cache_key, extracted_params, param_dict = elem_cache_key
+            key = (
+                dialect,
+                cache_key,
+                tuple(column_keys),
+                bool(schema_translate_map),
+                for_executemany,
+            )
+            compiled_sql = compiled_cache.get(key)
+    
+            if compiled_sql is None:
+                cache_hit = dialect.CACHE_MISS
+>               compiled_sql = self._compiler(
+                    dialect,
+                    cache_key=elem_cache_key,
+                    column_keys=column_keys,
+                    for_executemany=for_executemany,
+                    schema_translate_map=schema_translate_map,
+                    **kw,
+                )
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/sql/elements.py:734: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>
+dialect = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x70083794a5d0>
+kw = {'cache_key': CacheKey(key=(0, <class 'sqlalchemy.sql.selectable.Select'>, '_limit_clause', (1, <class 'sqlalchemy.sql...s', 1, type_=Integer())], params=None), 'column_keys': [], 'for_executemany': False, 'schema_translate_map': None, ...}
+
+    def _compiler(self, dialect: Dialect, **kw: Any) -> Compiled:
+        """Return a compiler appropriate for this ClauseElement, given a
+        Dialect."""
+    
+        if TYPE_CHECKING:
+            assert isinstance(self, ClauseElement)
+>       return dialect.statement_compiler(dialect, self, **kw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/sql/elements.py:331: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x7008379729c0>
+dialect = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x70083794a5d0>
+statement = <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>
+cache_key = CacheKey(key=(0, <class 'sqlalchemy.sql.selectable.Select'>, '_limit_clause', (1, <class 'sqlalchemy.sql.selectable._O...able_eagerloads', True)), bindparams=[_OffsetLimitParam('%(123180594838704 param)s', 1, type_=Integer())], params=None)
+column_keys = [], for_executemany = False, linting = 3
+_supporting_against = None, kwargs = {'schema_translate_map': None}
+
+    def __init__(
+        self,
+        dialect: Dialect,
+        statement: Optional[ClauseElement],
+        cache_key: Optional[CacheKey] = None,
+        column_keys: Optional[Sequence[str]] = None,
+        for_executemany: bool = False,
+        linting: Linting = NO_LINTING,
+        _supporting_against: Optional[SQLCompiler] = None,
+        **kwargs: Any,
+    ):
+        """Construct a new :class:`.SQLCompiler` object.
+    
+        :param dialect: :class:`.Dialect` to be used
+    
+        :param statement: :class:`_expression.ClauseElement` to be compiled
+    
+        :param column_keys:  a list of column names to be compiled into an
+         INSERT or UPDATE statement.
+    
+        :param for_executemany: whether INSERT / UPDATE statements should
+         expect that they are to be invoked in an "executemany" style,
+         which may impact how the statement will be expected to return the
+         values of defaults and autoincrement / sequences and similar.
+         Depending on the backend and driver in use, support for retrieving
+         these values may be disabled which means SQL expressions may
+         be rendered inline, RETURNING may not be rendered, etc.
+    
+        :param kwargs: additional keyword arguments to be consumed by the
+         superclass.
+    
+        """
+        self.column_keys = column_keys
+    
+        self.cache_key = cache_key
+    
+        if cache_key:
+            cksm = {b.key: b for b in cache_key[1]}
+            ckbm = {b: [b] for b in cache_key[1]}
+            self._cache_key_bind_match = (ckbm, cksm)
+    
+        # compile INSERT/UPDATE defaults/sequences to expect executemany
+        # style execution, which may mean no pre-execute of defaults,
+        # or no RETURNING
+        self.for_executemany = for_executemany
+    
+        self.linting = linting
+    
+        # a dictionary of bind parameter keys to BindParameter
+        # instances.
+        self.binds = {}
+    
+        # a dictionary of BindParameter instances to "compiled" names
+        # that are actually present in the generated SQL
+        self.bind_names = util.column_dict()
+    
+        # stack which keeps track of nested SELECT statements
+        self.stack = []
+    
+        self._result_columns = []
+    
+        # true if the paramstyle is positional
+        self.positional = dialect.positional
+        if self.positional:
+            self._numeric_binds = nb = dialect.paramstyle.startswith("numeric")
+            if nb:
+                self._numeric_binds_identifier_char = (
+                    "$" if dialect.paramstyle == "numeric_dollar" else ":"
+                )
+    
+            self.compilation_bindtemplate = _pyformat_template
+        else:
+            self.compilation_bindtemplate = BIND_TEMPLATES[dialect.paramstyle]
+    
+        self.ctes = None
+    
+        self.label_length = (
+            dialect.label_length or dialect.max_identifier_length
+        )
+    
+        # a map which tracks "anonymous" identifiers that are created on
+        # the fly here
+        self.anon_map = prefix_anon_map()
+    
+        # a map which tracks "truncated" names based on
+        # dialect.label_length or dialect.max_identifier_length
+        self.truncated_names: Dict[Tuple[str, str], str] = {}
+        self._truncated_counters: Dict[str, int] = {}
+        if not cache_key:
+            self._collect_params = True
+            self._collected_params = util.EMPTY_DICT
+        else:
+            self._collect_params = False  # type: ignore[misc]
+    
+>       Compiled.__init__(self, dialect, statement, **kwargs)
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/sql/compiler.py:1569: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x7008379729c0>
+dialect = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x70083794a5d0>
+statement = <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>
+schema_translate_map = None, render_schema_translate = False
+compile_kwargs = immutabledict({})
+
+    def __init__(
+        self,
+        dialect: Dialect,
+        statement: Optional[ClauseElement],
+        schema_translate_map: Optional[SchemaTranslateMapType] = None,
+        render_schema_translate: bool = False,
+        compile_kwargs: Mapping[str, Any] = util.immutabledict(),
+    ):
+        """Construct a new :class:`.Compiled` object.
+    
+        :param dialect: :class:`.Dialect` to compile against.
+    
+        :param statement: :class:`_expression.ClauseElement` to be compiled.
+    
+        :param schema_translate_map: dictionary of schema names to be
+         translated when forming the resultant SQL
+    
+         .. seealso::
+    
+            :ref:`schema_translating`
+    
+        :param compile_kwargs: additional kwargs that will be
+         passed to the initial call to :meth:`.Compiled.process`.
+    
+    
+        """
+        self.dialect = dialect
+        self.preparer = self.dialect.identifier_preparer
+        if schema_translate_map:
+            self.schema_translate_map = schema_translate_map
+            self.preparer = self.preparer._with_schema_translate(
+                schema_translate_map
+            )
+    
+        if statement is not None:
+            self.state = CompilerState.COMPILING
+            self.statement = statement
+            self.can_execute = statement.supports_execution
+            self._annotations = statement._annotations
+            if self.can_execute:
+                if TYPE_CHECKING:
+                    assert isinstance(statement, Executable)
+                self.execution_options = statement._execution_options
+>           self.string = self.process(self.statement, **compile_kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/sql/compiler.py:962: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x7008379729c0>
+obj = <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>, kwargs = {}
+
+    def process(self, obj: Visitable, **kwargs: Any) -> str:
+>       return obj._compiler_dispatch(self, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/sql/compiler.py:998: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>
+visitor = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x7008379729c0>
+kw = {}
+
+    def _compiler_dispatch(
+        self: Visitable, visitor: Any, **kw: Any
+    ) -> str:
+        """Look for an attribute named "visit_<visit_name>" on the
+        visitor, and call it with the same kw params.
+    
+        """
+        try:
+            meth = getter(visitor)
+        except AttributeError as err:
+            return visitor.visit_unsupported_compilation(self, err, **kw)  # type: ignore[no-any-return]  # noqa: E501
+        else:
+>           return meth(self, **kw)  # type: ignore[no-any-return]  # noqa: E501
+                   ^^^^^^^^^^^^^^^^
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/sql/visitors.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x7008379729c0>
+select_stmt = <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>
+asfrom = False, insert_into = False, fromhints = None, compound_index = None
+select_wraps_for = None, lateral = False, from_linter = None
+kwargs = {'within_columns_clause': False}
+
+    def visit_select(
+        self,
+        select_stmt,
+        asfrom=False,
+        insert_into=False,
+        fromhints=None,
+        compound_index=None,
+        select_wraps_for=None,
+        lateral=False,
+        from_linter=None,
+        **kwargs,
+    ):
+        assert select_wraps_for is None, (
+            "SQLAlchemy 1.4 requires use of "
+            "the translate_select_structure hook for structural "
+            "translations of SELECT objects"
+        )
+        if self._collect_params:
+            self._add_to_params(select_stmt)
+    
+        # initial setup of SELECT.  the compile_state_factory may now
+        # be creating a totally different SELECT from the one that was
+        # passed in.  for ORM use this will convert from an ORM-state
+        # SELECT to a regular "Core" SELECT.  other composed operations
+        # such as computation of joins will be performed.
+    
+        kwargs["within_columns_clause"] = False
+    
+>       compile_state = select_stmt._compile_state_factory(
+            select_stmt, self, asfrom=asfrom, lateral=lateral, **kwargs
+        )
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/sql/compiler.py:5230: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'sqlalchemy.sql.base.CompileState'>
+statement = <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>
+compiler = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x7008379729c0>
+kw = {'asfrom': False, 'lateral': False, 'within_columns_clause': False}
+
+    @classmethod
+    def create_for_statement(
+        cls, statement: Executable, compiler: SQLCompiler, **kw: Any
+    ) -> CompileState:
+        # factory construction.
+    
+        if statement._propagate_attrs:
+            plugin_name = statement._propagate_attrs.get(
+                "compile_state_plugin", "default"
+            )
+            klass = cls.plugins.get(
+                (plugin_name, statement._effective_plugin_target), None
+            )
+            if klass is None:
+                klass = cls.plugins[
+                    ("default", statement._effective_plugin_target)
+                ]
+    
+        else:
+            klass = cls.plugins[
+                ("default", statement._effective_plugin_target)
+            ]
+    
+        if klass is cls:
+            return cls(statement, compiler, **kw)
+        else:
+>           return klass.create_for_statement(statement, compiler, **kw)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/sql/base.py:936: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'sqlalchemy.orm.context._ORMSelectCompileState'>
+statement = <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>
+compiler = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x7008379729c0>
+kw = {'asfrom': False, 'lateral': False, 'within_columns_clause': False}
+
+    @classmethod
+    def create_for_statement(
+        cls,
+        statement: Executable,
+        compiler: SQLCompiler,
+        **kw: Any,
+    ) -> _ORMCompileState:
+>       return cls._create_orm_context(
+            cast("Union[Select, FromStatement]", statement),
+            toplevel=not compiler.stack,
+            compiler=compiler,
+            **kw,
+        )
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/orm/context.py:512: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'sqlalchemy.orm.context._ORMSelectCompileState'>
+statement = <sqlalchemy.sql.selectable.Select object at 0x700836fec6e0>
+toplevel = True
+compiler = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x7008379729c0>
+kw = {'asfrom': False, 'lateral': False, 'within_columns_clause': False}
+
+    @classmethod
+    def _create_orm_context(
+        cls,
+        statement: Union[Select, FromStatement],
+        *,
+        toplevel: bool,
+        compiler: Optional[SQLCompiler],
+        **kw: Any,
+    ) -> _ORMSelectCompileState:
+    
+        self = cls.__new__(cls)
+    
+        if not toplevel:
+            assert compiler is not None
+            (
+                self._explicit_correlate_froms,
+                self._implicit_correlate_froms,
+            ) = compiler._enclosing_correlate_froms(
+                compiler.stack[-1],
+                kw.get("asfrom", False),
+                kw.get("lateral", False),
+            )
+    
+            # the nearest enclosing ORM SELECT has already collected the
+            # options of all the SELECTs enclosing it
+            for entry in reversed(compiler.stack):
+                enclosing_state = entry.get("compile_state")
+                if isinstance(enclosing_state, _ORMSelectCompileState):
+                    self._containing_loader_criteria = (
+                        enclosing_state._containing_loader_criteria
+                    )
+                    break
+    
+            if "for_loader_criteria" in statement._annotations:
+                self._containing_loader_criteria |= {
+                    statement._annotations["for_loader_criteria"]
+                }
+    
+        select_statement = statement
+    
+        # if we are a select() that was never a legacy Query, we won't
+        # have ORM level compile options.
+        statement._compile_options = cls.default_compile_options.safe_merge(
+            statement._compile_options
+        )
+    
+        if select_statement._execution_options:
+            # execution options should not impact the compilation of a
+            # query, and at the moment subqueryloader is putting some things
+            # in here that we explicitly don't want stuck in a cache.
+            self.select_statement = select_statement._clone()
+            self.select_statement._execution_options = util.EMPTY_DICT
+        else:
+            self.select_statement = select_statement
+    
+        # indicates this select() came from Query.statement
+        self.for_statement = select_statement._compile_options._for_statement
+    
+        # generally if we are from Query or directly from a select()
+        self.use_legacy_query_style = (
+            select_statement._compile_options._use_legacy_query_style
+        )
+    
+        self._entities = []
+        self._primary_entity = None
+        self._polymorphic_adapters = {}
+    
+        self.compile_options = select_statement._compile_options
+    
+        if not toplevel:
+            # for subqueries, turn off eagerloads and set
+            # "render_for_subquery".
+            self.compile_options += {
+                "_enable_eagerloads": False,
+                "_render_for_subquery": True,
+            }
+    
+        # determine label style.   we can make different decisions here.
+        # at the moment, trying to see if we can always use DISAMBIGUATE_ONLY
+        # rather than LABEL_STYLE_NONE, and if we can use disambiguate style
+        # for new style ORM selects too.
+        if (
+            self.use_legacy_query_style
+            and self.select_statement._label_style is LABEL_STYLE_LEGACY_ORM
+        ):
+            if not self.for_statement:
+                self.label_style = LABEL_STYLE_TABLENAME_PLUS_COL
+            else:
+                self.label_style = LABEL_STYLE_DISAMBIGUATE_ONLY
+        else:
+            self.label_style = self.select_statement._label_style
+    
+        if select_statement._memoized_select_entities:
+            self._memoized_entities = {
+                memoized_entities: _QueryEntity.to_compile_state(
+                    self,
+                    memoized_entities._raw_columns,
+                    [],
+                    is_current_entities=False,
+                )
+                for memoized_entities in (
+                    select_statement._memoized_select_entities
+                )
+            }
+    
+        # label_convention is stateful and will yield deduping keys if it
+        # sees the same key twice.  therefore it's important that it is not
+        # invoked for the above "memoized" entities that aren't actually
+        # in the columns clause
+        self._label_convention = self._column_naming_convention(
+            statement._label_style, self.use_legacy_query_style
+        )
+    
+        _QueryEntity.to_compile_state(
+            self,
+            select_statement._raw_columns,
+            self._entities,
+            is_current_entities=True,
+        )
+    
+        self.current_path = select_statement._compile_options._current_path
+    
+        self.eager_order_by = ()
+    
+        self._init_global_attributes(
+            select_statement,
+            compiler,
+            toplevel=toplevel,
+            process_criteria_for_toplevel=False,
+        )
+    
+        if toplevel and (
+            select_statement._with_options
+            or select_statement._memoized_select_entities
+        ):
+            for (
+                memoized_entities
+            ) in select_statement._memoized_select_entities:
+                for opt in memoized_entities._with_options:
+                    if opt._is_compile_state:
+                        opt.process_compile_state_replaced_entities(
+                            self,
+                            [
+                                ent
+                                for ent in self._memoized_entities[
+                                    memoized_entities
+                                ]
+                                if isinstance(ent, _MapperEntity)
+                            ],
+                        )
+    
+            for opt in self.select_statement._with_options:
+                if opt._is_compile_state:
+                    opt.process_compile_state(self)
+    
+        # uncomment to print out the context.attributes structure
+        # after it's been set up above
+        # self._dump_option_struct()
+    
+        if select_statement._compile_state_funcs:
+            for fn, key in select_statement._compile_state_funcs:
+                fn(self)
+    
+        self.primary_columns = []
+        self.secondary_columns = []
+        self.dedupe_columns = set()
+        self.eager_joins = {}
+        self.extra_criteria_entities = {}
+        self.create_eager_joins = []
+        self._fallback_from_clauses = []
+    
+        # normalize the FROM clauses early by themselves, as this makes
+        # it an easier job when we need to assemble a JOIN onto these,
+        # for select.join() as well as joinedload().   As of 1.4 there are now
+        # potentially more complex sets of FROM objects here as the use
+        # of lambda statements for lazyload, load_on_pk etc. uses more
+        # cloning of the select() construct.  See #6495
+        self.from_clauses = self._normalize_froms(
+            info.selectable for info in select_statement._from_obj
+        )
+    
+        # this is a fairly arbitrary break into a second method,
+        # so it might be nicer to break up create_for_statement()
+        # and _setup_for_generate into three or four logical sections
+>       self._setup_for_generate()
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/orm/context.py:1356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sqlalchemy.orm.context._ORMSelectCompileState object at 0x700837a5fdd0>
+
+    def _setup_for_generate(self):
+        query = self.select_statement
+    
+        self.statement = None
+        self._join_entities = ()
+    
+        if self.compile_options._set_base_alias:
+            # legacy Query only
+            self._set_select_from_alias()
+    
+        for memoized_entities in query._memoized_select_entities:
+            if memoized_entities._setup_joins:
+                self._join(
+                    memoized_entities._setup_joins,
+                    self._memoized_entities[memoized_entities],
+                )
+    
+        if query._setup_joins:
+            self._join(query._setup_joins, self._entities)
+    
+        current_adapter = self._get_current_adapter()
+    
+        if query._where_criteria:
+            self._where_criteria = query._where_criteria
+    
+            if current_adapter:
+                self._where_criteria = tuple(
+                    current_adapter(crit, True)
+                    for crit in self._where_criteria
+                )
+    
+        # TODO: some complexity with order_by here was due to mapper.order_by.
+        # now that this is removed we can hopefully make order_by /
+        # group_by act identically to how they are in Core select.
+        self.order_by = (
+            self._adapt_col_list(query._order_by_clauses, current_adapter)
+            if current_adapter and query._order_by_clauses not in (None, False)
+            else query._order_by_clauses
+        )
+    
+        if query._having_criteria:
+            self._having_criteria = tuple(
+                current_adapter(crit, True) if current_adapter else crit
+                for crit in query._having_criteria
+            )
+    
+        self.group_by = (
+            self._adapt_col_list(
+                util.flatten_iterator(query._group_by_clauses), current_adapter
+            )
+            if current_adapter and query._group_by_clauses not in (None, False)
+            else query._group_by_clauses or None
+        )
+    
+        if self.eager_order_by:
+            adapter = self.from_clauses[0]._target_adapter
+            self.eager_order_by = adapter.copy_and_process(self.eager_order_by)
+    
+        if query._distinct_on:
+            self.distinct_on = self._adapt_col_list(
+                query._distinct_on, current_adapter
+            )
+        else:
+            self.distinct_on = ()
+    
+        self.distinct = query._distinct
+    
+        self.syntax_extensions = {
+            key: current_adapter(value, True) if current_adapter else value
+            for key, value in query._get_syntax_extensions_as_dict().items()
+        }
+    
+        if query._correlate:
+            # ORM mapped entities that are mapped to joins can be passed
+            # to .correlate, so here they are broken into their component
+            # tables.
+            self.correlate = tuple(
+                util.flatten_iterator(
+                    sql_util.surface_selectables(s) if s is not None else None
+                    for s in query._correlate
+                )
+            )
+        elif query._correlate_except is not None:
+            self.correlate_except = tuple(
+                util.flatten_iterator(
+                    sql_util.surface_selectables(s) if s is not None else None
+                    for s in query._correlate_except
+                )
+            )
+        elif not query._auto_correlate:
+            self.correlate = (None,)
+    
+        # PART II
+    
+        self._for_update_arg = query._for_update_arg
+    
+        if self.compile_options._is_star and (len(self._entities) != 1):
+            raise sa_exc.CompileError(
+                "Can't generate ORM query that includes multiple expressions "
+                "at the same time as '*'; query for '*' alone if present"
+            )
+        for entity in self._entities:
+            entity.setup_compile_state(self)
+    
+        for rec in self.create_eager_joins:
+            strategy = rec[0]
+            strategy(self, *rec[1:])
+    
+        # else "load from discrete FROMs" mode,
+        # i.e. when each _MappedEntity has its own FROM
+    
+        if self.compile_options._enable_single_crit:
+            self._adjust_for_extra_criteria()
+    
+        if not self.primary_columns:
+            if self.compile_options._only_load_props:
+                assert False, "no columns were included in _only_load_props"
+    
+>           raise sa_exc.InvalidRequestError(
+                "Query contains no columns with which to SELECT from."
+            )
+E           sqlalchemy.exc.InvalidRequestError: Query contains no columns with which to SELECT from.
+
+/usr/local/python/3.14.2/lib/python3.14/site-packages/sqlalchemy/orm/context.py:1491: InvalidRequestError
+=============================== warnings summary ===============================
+../../usr/local/python/3.14.2/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /usr/local/python/3.14.2/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+core/database.py:12
+  /workspaces/fresh-supply-system/core/database.py:12: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+schemas/shipment_schema.py:11
+  /workspaces/fresh-supply-system/schemas/shipment_schema.py:11: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ShipmentResponse(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
-ERROR tests/test_inventory.py
-!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-=============================== 1 error in 0.48s ===============================
+FAILED tests/test_shipments.py::test_create_shipment_success - sqlalchemy.exc...
+======================== 1 failed, 3 warnings in 2.24s =========================
