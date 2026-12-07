@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel
 from typing import Optional
 
 class ShipmentCreate(BaseModel):
@@ -8,7 +8,7 @@ class ShipmentCreate(BaseModel):
     destination: str
     current_temp: Optional[float] = None
 
-class ShipmentOut(BaseModel):
+class ShipmentResponse(BaseModel):
     id: int
     product_id: int
     quantity: int
@@ -18,4 +18,5 @@ class ShipmentOut(BaseModel):
     current_temp: Optional[float] = None
     is_damaged: int
 
-    model_config = ConfigDict(from_attributes=True)
+    class Config:
+        from_attributes = True
