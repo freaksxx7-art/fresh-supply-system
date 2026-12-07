@@ -2,11 +2,17 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
+import uuid
 from core.database import Base, get_db
+# استيراد الموديلات قبل إنشاء الجداول - مهم جداً
+from models.product import ProductModel
+from models.shipment import ShipmentModel
+from models.user import UserModel
 from main import app
 
 engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
 TestingSession = sessionmaker(bind=engine)
+Base.metadata.drop_all(bind=engine)
 Base.metadata.create_all(bind=engine)
 
 def override_get_db():
@@ -18,6 +24,15 @@ def override_get_db():
 
 app.dependency_overrides[get_db] = override_get_db
 client = TestClient(app)
+
+def _make_product():
+    sku = f"SKU-SHIP-{uuid.uuid4().hex[:8]}"
+    r = client.post("/api/inventory/products", json={
+        "sku": sku, "name": "طماطم", "category": "خضار",
+        "quantity": 100, "max_temperature": 8.0, "expiry_date": "2027-01-01T00:00:00"
+    })
+    assert r.status_code == 200, r.text
+    return r.json()["id"]
 
 def _make_product():
     r = client.post("/api/inventory/products", json={
