@@ -5,11 +5,11 @@ import datetime
 class ProductModel(Base):
     __tablename__ = "products"
 
-id = Column(Integer, primary_key=True, index=True)
-sku = Column(String, unique=True, index=True, nullable=False)
-name = Column(String, nullable=False)
-category = Column(String, nullable=False)
-quantity = Column(Integer, default=0)
-max_temperature = Column(Float, nullable=False) # الحد الأقصى لدرجة حرارة الحفظ
-expiry_date = Column(DateTime, nullable=False)
-created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    id = Column(Integer, primary_key=True, index=True)
+    sku = Column(String, unique=True, index=True, nullable=False)
+    name = Column(String, nullable=False)
+    category = Column(String, nullable=False)
+    quantity = Column(Integer, default=0)
+    max_temperature = Column(Float, nullable=False)
+    expiry_date = Column(DateTime, nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
