@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from datetime import datetime
 
 class ProductCreate(BaseModel):
@@ -18,5 +18,4 @@ class ProductOut(BaseModel):
     max_temperature: float
     expiry_date: datetime
 
-    class Config:
-        from_attributes = Truepython -m pytest tests/test_inventory.py -v
+    model_config = ConfigDict(from_attributes=True)
