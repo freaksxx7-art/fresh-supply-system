@@ -4,7 +4,6 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 import uuid
 from core.database import Base, get_db
-# استيراد الموديلات قبل إنشاء الجداول - مهم جداً
 from models.product import ProductModel
 from models.shipment import ShipmentModel
 from models.user import UserModel
@@ -29,14 +28,6 @@ def _make_product():
     sku = f"SKU-SHIP-{uuid.uuid4().hex[:8]}"
     r = client.post("/api/inventory/products", json={
         "sku": sku, "name": "طماطم", "category": "خضار",
-        "quantity": 100, "max_temperature": 8.0, "expiry_date": "2027-01-01T00:00:00"
-    })
-    assert r.status_code == 200, r.text
-    return r.json()["id"]
-
-def _make_product():
-    r = client.post("/api/inventory/products", json={
-        "sku": "SKU-SHIP-1", "name": "طماطم", "category": "خضار",
         "quantity": 100, "max_temperature": 8.0, "expiry_date": "2027-01-01T00:00:00"
     })
     assert r.status_code == 200, r.text
